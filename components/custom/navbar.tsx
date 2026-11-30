@@ -24,15 +24,16 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/themes/theme-provider";
 import { Switch } from "@/components/ui/switch";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { dropdownItems, links } from "@/constants/navbar";
 
 
 export default function Navbar() {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+  // resolvedTheme is what's actually shown, even when following the OS ("system").
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   
   return (
     <nav className="flex h-20 items-center justify-between gap-2 px-3 sm:h-24 sm:px-4 md:px-6">
@@ -129,7 +130,7 @@ export default function Navbar() {
           </DropdownMenu>
           {true && (
             <DropdownMenu>
-              <DropdownMenuTrigger className="rounded-full outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+              <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                 <Avatar className="h-10 w-10 cursor-pointer transition hover:opacity-90">
                   <AvatarImage src="" alt="User" />
                   <AvatarFallback className="bg-muted text-sm font-semibold text-muted-foreground">
@@ -162,11 +163,12 @@ export default function Navbar() {
                                       }
                                     >
                                       <span>Dark Mode</span>
+                                      {/* Display only: the whole row handles the click */}
                                       <Switch
                                         checked={isDark}
-                                        onCheckedChange={(checked) =>
-                                          setTheme(checked ? "dark" : "light")
-                                        }
+                                        tabIndex={-1}
+                                        aria-hidden
+                                        className="pointer-events-none"
                                       />
                                     </DropdownMenuItem>
                                   </DropdownMenuSubContent>
