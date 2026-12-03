@@ -23,30 +23,9 @@ export const dropdownItems = [
     href: "/profile",
   },
   {
-    title: "Settings",
-    href: "/settings",
-    subItems: [
-      {
-        title: "Account",
-        href: "/settings/account",
-        status: "disabled",
-      },
-      {
-        title: "Privacy",
-        href: "/settings/privacy",
-        status: "disabled",
-      },
-      {
-        title: "Notifications",
-        href: "/settings/notifications",
-        status: "disabled",
-      },
-      {
-        title: "Themes",
-        href: "/settings/themes",
-        isThemeToggle: true,
-      },
-    ],
+    title: "Notifications",
+    href: "/settings/notifications",
+    status: "disabled",
   },
   {
     title: "Log out",
